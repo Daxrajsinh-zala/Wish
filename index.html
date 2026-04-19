@@ -1,0 +1,484 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharmaraj: The Geek Awakens 🌌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Exo 2', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- QUANTUM JUMP FLASH OVERLAY --- */
+        #flash {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #ffffff;
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 0.3s ease-out;
+        }
+
+        /* --- HYPERSPACE STARFIELD BACKGROUND --- */
+        #space-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -10;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #0a0a1a 0%, #000000 100%);
+            transition: transform 1s cubic-bezier(0.5, 0, 0.1, 1);
+        }
+
+        .stars { width: 1px; height: 1px; background: transparent; animation: animStar 50s linear infinite; }
+        .stars2 { width: 2px; height: 2px; background: transparent; animation: animStar 100s linear infinite; }
+        .stars3 { width: 3px; height: 3px; background: transparent; animation: animStar 150s linear infinite; }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* =========================================
+           PAGE 1: STAR WARS CRAWL INTRO 
+           ========================================= */
+        #page1 {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .fade-top {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 25vh;
+            background: linear-gradient(to bottom, #000000 0%, transparent 100%);
+            z-index: 50;
+            pointer-events: none; 
+        }
+
+        .star-wars-intro {
+            perspective: 400px; /* Fine-tuned for immediate visibility */
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none; 
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Crawl text immediately starts at the bottom edge and moves up */
+        .crawl-text {
+            position: absolute;
+            top: 100vh; /* Places text right at the bottom line */
+            width: 90%;
+            max-width: 800px;
+            transform-origin: 50% 100%;
+            animation: crawlAnimation 20s linear forwards; 
+            color: #FFE81F; 
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 232, 31, 0.4);
+        }
+
+        .crawl-text h2 {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            color: #00f3ff;
+            text-shadow: 0 0 15px #00f3ff;
+        }
+
+        @keyframes crawlAnimation {
+            0% { transform: rotateX(20deg) translateY(-5vh); opacity: 1; } /* Starts slightly pulled up so it's instantly visible */
+            85% { opacity: 1; }
+            100% { transform: rotateX(20deg) translateY(-200vh); opacity: 0; }
+        }
+
+        /* The Next Button (Fades in via JS class) */
+        #nextBtn {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            z-index: 999;
+            background: transparent;
+            color: #00f3ff;
+            border: 2px solid #00f3ff;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 15px rgba(0, 243, 255, 0.3);
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 1s ease, transform 0.3s ease;
+        }
+
+        /* Activated by JS */
+        #nextBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) scale(1);
+        }
+
+        #nextBtn:hover {
+            background: #00f3ff;
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* =========================================
+           PAGE 2: THE GEEK DASHBOARD
+           ========================================= */
+        #page2 {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 1.5rem;
+            width: 100%;
+            min-height: 100vh;
+            opacity: 0;
+            animation: fadeInPage 1s ease-in forwards;
+            position: relative;
+        }
+
+        @keyframes fadeInPage {
+            to { opacity: 1; }
+        }
+
+        /* --- BACKGROUND ANIMATIONS (Page 2) --- */
+        .death-star {
+            position: absolute; top: 10%; right: 8%; width: 180px; height: 180px;
+            background: radial-gradient(circle at 30% 30%, #5a5f66 0%, #1a1c20 80%);
+            border-radius: 50%; box-shadow: 0 0 40px rgba(255, 255, 255, 0.1); opacity: 0.6;
+            animation: floatDeathStar 15s ease-in-out infinite alternate; z-index: -5;
+        }
+        .death-star::after {
+            content: ''; position: absolute; top: 25%; right: 20%; width: 45px; height: 45px;
+            background: radial-gradient(circle, #000 0%, #2a2c30 80%); border-radius: 50%; border: 2px solid #444;
+        }
+
+        .bg-saber {
+            position: absolute; width: 6px; height: 250px; border-radius: 10px; opacity: 0.3; 
+            top: 30%; left: 20%; transform-origin: bottom center; z-index: -5;
+        }
+        .saber-red { background: #ff0000; box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; animation: clashRed 3s infinite alternate ease-in-out; }
+        .saber-blue { background: #00f3ff; box-shadow: 0 0 20px #00f3ff, 0 0 40px #00f3ff; left: 25%; animation: clashBlue 3s infinite alternate ease-in-out; }
+
+        .ship {
+            position: absolute; font-family: monospace; font-size: 1.5rem; color: #a0aec0;
+            white-space: nowrap; opacity: 0.5; text-shadow: 0 0 10px rgba(255,255,255,0.5); z-index: -5;
+        }
+        .x-wing { top: 20%; left: -20%; animation: flyRight 15s linear infinite; }
+        .tie-fighter { bottom: 30%; right: -20%; animation: flyLeft 12s linear infinite 6s; }
+
+        @keyframes floatDeathStar { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(20px) scale(1.02); } }
+        @keyframes clashRed { 0% { transform: rotate(10deg); } 100% { transform: rotate(40deg); } }
+        @keyframes clashBlue { 0% { transform: rotate(-10deg); } 100% { transform: rotate(-40deg); } }
+        @keyframes flyRight { 0% { transform: translateX(-10vw) translateY(0) scale(0.8); } 100% { transform: translateX(120vw) translateY(-20vh) scale(1.2); } }
+        @keyframes flyLeft { 0% { transform: translateX(10vw) translateY(0) scale(1.5); } 100% { transform: translateX(-120vw) translateY(20vh) scale(0.8); } }
+
+        /* --- DASHBOARD UI --- */
+        header { text-align: center; margin-bottom: 4rem; z-index: 10; }
+        
+        h1.main-title {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(2.2rem, 6vw, 4.5rem); color: #FFE81F; 
+            letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 232, 31, 0.5), 0 0 20px rgba(255, 232, 31, 0.3); margin-bottom: 1.5rem;
+        }
+
+        .hologram-warning {
+            display: inline-block; background: rgba(255, 0, 0, 0.1); border: 1px solid #ff0000; padding: 10px 25px; border-radius: 4px;
+            box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.5), 0 0 15px rgba(255, 0, 0, 0.5); animation: hologramFlicker 3s infinite;
+        }
+
+        .subtitle { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: #ff4d4d; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        @keyframes hologramFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.2), 0 0 8px rgba(255, 0, 0, 0.2); } }
+
+        /* --- CARD GRID --- */
+        .card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; width: 100%; max-width: 1000px; perspective: 1500px; z-index: 5; }
+
+        .card {
+            width: 100%; height: 320px; background: transparent; cursor: pointer; position: relative; opacity: 0; transform: translateY(40px);
+            animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; -webkit-tap-highlight-color: transparent;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; } .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; } .card:nth-child(4) { animation-delay: 0.4s; }
+
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+        .card.is-flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; 
+            border-radius: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem;
+            background: rgba(10, 15, 25, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+
+        .card:nth-child(1) .card-front, .card:nth-child(1) .card-back { border: 2px solid #00f3ff; box-shadow: 0 0 20px rgba(0, 243, 255, 0.4); } 
+        .card:nth-child(2) .card-front, .card:nth-child(2) .card-back { border: 2px solid #ff003c; box-shadow: 0 0 20px rgba(255, 0, 60, 0.4); } 
+        .card:nth-child(3) .card-front, .card:nth-child(3) .card-back { border: 2px solid #39ff14; box-shadow: 0 0 20px rgba(57, 255, 20, 0.4); } 
+        .card:nth-child(4) .card-front, .card:nth-child(4) .card-back { border: 2px solid #b000ff; box-shadow: 0 0 20px rgba(176, 0, 255, 0.4); } 
+
+        .card-back { transform: rotateY(180deg); background: rgba(5, 5, 10, 0.95); }
+
+        .emoji { font-size: 4rem; margin-bottom: 1rem; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); animation: hoverFloat 3s ease-in-out infinite; }
+        h3.card-title { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .tap-hint { font-weight: 600; font-size: 0.8rem; color: #8892b0; text-transform: uppercase; letter-spacing: 3px; margin-top: 15px; animation: pulseText 1.5s infinite; }
+        .back-text { font-size: 1.15rem; font-weight: 600; line-height: 1.6; color: #ccd6f6; }
+
+        .card:nth-child(1) .highlight { color: #00f3ff; text-shadow: 0 0 8px #00f3ff; }
+        .card:nth-child(2) .highlight { color: #ff003c; text-shadow: 0 0 8px #ff003c; }
+        .card:nth-child(3) .highlight { color: #39ff14; text-shadow: 0 0 8px #39ff14; }
+        .card:nth-child(4) .highlight { color: #b000ff; text-shadow: 0 0 8px #b000ff; }
+        .highlight { font-weight: 800; }
+
+        /* --- SURPRISE SECTION --- */
+        .surprise-wrapper { margin-top: 5rem; text-align: center; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; z-index: 10; }
+
+        #surpriseBtn {
+            background: transparent; color: #39ff14; border: 2px solid #39ff14; padding: 16px 40px;
+            font-size: 1.2rem; font-family: 'Orbitron', sans-serif; font-weight: 700; border-radius: 4px;
+            cursor: pointer; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3), inset 0 0 15px rgba(57, 255, 20, 0.3); text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease;
+        }
+        #surpriseBtn:hover { background: #39ff14; color: #000; box-shadow: 0 0 30px rgba(57, 255, 20, 0.8); }
+
+        #surpriseContent { display: none; margin-top: 2rem; background: rgba(10, 15, 25, 0.9); border: 1px solid #39ff14; border-radius: 16px; padding: 30px; box-shadow: 0 0 30px rgba(57, 255, 20, 0.2); animation: popIn 0.5s ease-out forwards; max-width: 600px; }
+
+        .happy-bd { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 900; color: #00f3ff; text-shadow: 0 0 15px #00f3ff; text-transform: uppercase; margin-bottom: 15px; }
+        .wholesome-text { font-size: 1.3rem; color: #e2e8f0; font-weight: 600; margin-top: 15px; display: block; }
+        .jedi-blessing { color: #39ff14; font-style: italic; font-size: 1.4rem; text-shadow: 0 0 8px rgba(57, 255, 20, 0.5); margin-top: 10px; display: block; }
+        .credits { margin-top: 5rem; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: #64748b; text-align: center; letter-spacing: 1px; z-index: 10; }
+        .credits span { color: #00f3ff; text-shadow: 0 0 8px #00f3ff; }
+
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes hoverFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulseText { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="flash"></div>
+
+    <div id="space-bg">
+        <div id="stars" class="stars"></div>
+        <div id="stars2" class="stars2"></div>
+        <div id="stars3" class="stars3"></div>
+    </div>
+
+    <div id="page1">
+        <div class="fade-top"></div>
+        <div class="star-wars-intro">
+            <div class="crawl-text">
+                <h2>Brought to you by DAXRAJ STUDIOS</h2>
+                <p>A long time ago in a galaxy far, far away...</p><br><br>
+                <p>Earth 616</p>
+                <p>20th April 2006</p><br>
+                <p>A boy from Chitra, Bhavnagar.</p>
+                <p>Suffering from Kyphosis and low vision...</p>
+                <p>Bro spawned in with heavy debuffs. 😭</p><br>
+                <p>But than bro met ChatGPT A literal canon event.Today on this special day let us have a quick recap of bro's life</p><br>
+                <p>Click Next to make a Quantum jump to present day.</p>
+            </div>
+        </div>
+        
+        <button id="nextBtn" onclick="quantumJump()">Next ⚡</button>
+    </div>
+
+    <div id="page2">
+        
+        <div class="death-star"></div>
+        <div class="bg-saber saber-red"></div>
+        <div class="bg-saber saber-blue"></div>
+        <div class="ship x-wing">>&equiv;&equiv;o&equiv;&equiv;<</div>
+        <div class="ship tie-fighter">|-o-|</div>
+
+        <header>
+            <h1 class="main-title">Dr. Dharmaraj 🩺🤖</h1>
+            <div class="hologram-warning">
+                <p class="subtitle">⚠️ Holocron Alert: High Geek Energy Detected ⚠️</p>
+            </div>
+        </header>
+
+        <div class="card-container">
+            <div class="card" onclick="this.classList.toggle('is-flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="emoji">📉</div>
+                        <h3 class="card-title">Patient Vitals</h3>
+                        <div class="tap-hint">Tap to Decrypt</div>
+                    </div>
+                    <div class="card-back">
+                        <p class="back-text">Bro's aura points are literally in the negatives. Entire personality is just <span class="highlight">PrepLadder streaks</span> and ward postings. Touch some grass, my guy. 💀🌿</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="this.classList.toggle('is-flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="emoji">🤡</div>
+                        <h3 class="card-title">Delulu Diagnosis</h3>
+                        <div class="tap-hint">Tap to Decrypt</div>
+                    </div>
+                    <div class="card-back">
+                        <p class="back-text">Bro is convinced Samir sir will personally execute him if he skips posting... literally to go <span class="highlight">rot in an empty room</span>. Peak NPC behavior. 😭🎪</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="this.classList.toggle('is-flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="emoji">🎂</div>
+                        <h3 class="card-title">Aging Protocol</h3>
+                        <div class="tap-hint">Tap to Decrypt</div>
+                    </div>
+                    <div class="card-back">
+                        <p class="back-text">Bro doesn't celebrate birthdays, he just reviews it as an <span class="highlight">Anki flashcard</span>. Age.exe successfully updated. Let him cook. 👨‍🍳🔥</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="this.classList.toggle('is-flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="emoji">🧠</div>
+                        <h3 class="card-title">The Masterplan</h3>
+                        <div class="tap-hint">Tap to Decrypt</div>
+                    </div>
+                    <div class="card-back">
+                        <p class="back-text">Bro is gonna train <span class="highlight">Infinity & Neuragen</span> to literally run the OPD and treat patients, just to sit in peace and solve QBank for <span class="highlight">NEET SS</span>. 🤖♟️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="surprise-wrapper">
+            <button id="surpriseBtn" onclick="showSurprise()">Execute Order IV_Cake 💉</button>
+            <div id="surpriseContent">
+                <svg viewBox="0 0 100 100" width="100" height="100" style="display: block; margin: 0 auto 10px;">
+                    <path d="M 50 45 L 5 35 L 40 55 Z" fill="#7da15c"/>
+                    <path d="M 50 45 L 95 35 L 60 55 Z" fill="#7da15c"/>
+                    <circle cx="50" cy="50" r="25" fill="#8cb866"/>
+                    <circle cx="40" cy="50" r="4" fill="#000"/>
+                    <circle cx="60" cy="50" r="4" fill="#000"/>
+                    <path d="M 43 62 Q 50 67 57 62" stroke="#527833" stroke-width="2" fill="transparent"/>
+                    <path d="M 25 75 L 75 75 L 85 100 L 15 100 Z" fill="#a5957d"/>
+                </svg>
+
+                <div class="happy-bd">Happy Birthday! 🎉</div>
+                <span class="wholesome-text">But jokes apart, bro is bro. Whoever he is, he's a good one.</span>
+                <span class="jedi-blessing">"May you become a Jedi with the Force and defeat the Empire." 🟢⚔️</span>
+            </div>
+        </div>
+
+        <div class="credits">
+            Transmitted with the energy of the force by <span>Daxraj</span>
+        </div>
+    </div>
+
+    <script>
+        // Generate Hyperspace Starfield
+        function generateStars(quantity) {
+            let stars = '';
+            for(let i = 0; i < quantity; i++) {
+                stars += `${Math.floor(Math.random() * 2000)}px ${Math.floor(Math.random() * 2000)}px #FFF, `;
+            }
+            return stars.slice(0, -2);
+        }
+
+        document.getElementById('stars').style.boxShadow = generateStars(700);
+        document.getElementById('stars2').style.boxShadow = generateStars(200);
+        document.getElementById('stars3').style.boxShadow = generateStars(100);
+
+        // ==========================================
+        // PERFECTLY TIMED "NEXT" BUTTON
+        // ==========================================
+        // The text animation takes 20s. We show the button at 18s as the final text rolls up.
+        setTimeout(() => {
+            const nextButton = document.getElementById('nextBtn');
+            nextButton.classList.add('show');
+        }, 18000); 
+
+        // ==========================================
+        // HYPERSPACE / QUANTUM JUMP LOGIC
+        // ==========================================
+        function quantumJump() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const spaceBg = document.getElementById('space-bg');
+            const flash = document.getElementById('flash');
+            
+            // 1. Warp visual: stretch the background
+            spaceBg.style.transition = "transform 1s ease-in";
+            spaceBg.style.transform = "scaleY(15) scaleX(1.5)";
+            
+            // 2. Trigger Bright White Flash
+            setTimeout(() => {
+                flash.style.opacity = '1';
+            }, 800);
+
+            // 3. Swap Pages under the cover of the White Flash
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'flex'; 
+                window.scrollTo(0, 0);
+                
+                // Reset Starfield to normal
+                spaceBg.style.transition = "none"; 
+                spaceBg.style.transform = "scale(1)";
+                
+                // Fade out flash to reveal Page 2
+                setTimeout(() => {
+                    flash.style.opacity = '0';
+                }, 100);
+                
+            }, 1100); 
+        }
+
+        // Surprise Button Logic
+        function showSurprise() {
+            const btn = document.getElementById('surpriseBtn');
+            const content = document.getElementById('surpriseContent');
+            
+            btn.style.display = 'none';
+            content.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
